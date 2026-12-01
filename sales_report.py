@@ -9,9 +9,9 @@ with open("sales.csv", newline="", encoding="utf-8") as f:
         count = count + 1
         total = total + int(row["quantity"]) * float(row["price"])
  
-    print(total)
+print(total)
     
-    summary = {"total_sales": total, "orders": count}
+summary = {"total_sales": total, "orders": count}
 
 with open("summary.json", "w", encoding="utf-8") as out:
     json.dump(summary, out, indent=2)
