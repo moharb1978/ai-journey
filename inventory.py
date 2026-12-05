@@ -37,7 +37,7 @@ class Inventory:
 
     def find(self, name):
         for item in self.items:
-            if self.items == name:
+            if item.name == name:
                 return item
         return None         
         
