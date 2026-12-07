@@ -1,6 +1,7 @@
 from shop.models import Item
 from shop.store import Inventory
 
+
 laptop = Item("Laptop", 1500, 2)
 mouse = Item("Mouse", 25, 10)
 pen = Item("Pen", 5, 500)

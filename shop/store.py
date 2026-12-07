@@ -1,5 +1,6 @@
 from shop.models import Item
 
+
 class Inventory:
     def __init__(self): 
         self.items = []
