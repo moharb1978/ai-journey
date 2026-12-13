@@ -1,5 +1,7 @@
 import pytest
 
+from shop.store import Inventory, load_inventory
+
 from shop.models import Item
 from shop.store import Inventory
 from shop.errors import ItemNotFoundError
@@ -38,3 +40,18 @@ def test_remove_missing_raises():
     inv = make_inventory()
     with pytest.raises(ItemNotFoundError):
         inv.remove_item("Chair")    
+
+
+def test_save_and_load(tmp_path):
+    path = tmp_path / "inv.json"
+    inv = make_inventory()
+    inv.save(str(path))
+    loaded = load_inventory(str(path))
+    assert loaded.total_value() == 5750
+    assert loaded.find("Mouse") is not None
+
+
+def test_load_missing_file_returns_empty(tmp_path):
+    path = tmp_path / "nothing.json"
+    loaded = load_inventory(str(path))
+    assert loaded.items == []
