@@ -1,4 +1,10 @@
+import pytest
+
+from shop.errors import ItemNotFoundError
+
 from shop.models import Item
+
+from shop.errors import InvalidItemError
 
 import logging
 
@@ -26,3 +32,10 @@ class Inventory:
                 return item
         logger.warning("Item not found: %s", name)
         return None
+
+    def remove_item(self, name: str) -> None:
+        item = self.find(name)
+        if item is None:
+            raise ItemNotFoundError(f"Item not found: {name}")
+        self.items.remove(item)
+        logger.info("Removed item: %s", name)

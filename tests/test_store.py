@@ -1,5 +1,8 @@
+import pytest
+
 from shop.models import Item
 from shop.store import Inventory
+from shop.errors import ItemNotFoundError
 
 
 def make_inventory():
@@ -9,11 +12,9 @@ def make_inventory():
     inv.add_item(Item("Pen", 5, 500))
     return inv
 
-
 def test_total_value():
     inv = make_inventory()
     assert inv.total_value() == 5750
-
 
 def test_find_existing():
     inv = make_inventory()
@@ -21,9 +22,19 @@ def test_find_existing():
     assert item is not None
     assert item.price == 25
 
-
 def test_find_missing():
     inv = make_inventory()
     assert inv.find("Chair") is None
 
-    
+
+def test_remove_existing():
+    inv = make_inventory()
+    inv.remove_item("Mouse")
+    assert inv.find("Mouse") is None
+    assert inv.total_value() == 5500
+
+
+def test_remove_missing_raises():
+    inv = make_inventory()
+    with pytest.raises(ItemNotFoundError):
+        inv.remove_item("Chair")    
