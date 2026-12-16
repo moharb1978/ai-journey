@@ -1,0 +1,11 @@
+order_id,customer,city,product,quantity,price
+1,Ahmed,Riyadh,Laptop,1,1500
+2,Sara,Jeddah,Mouse,3,25
+3,Ahmed,Riyadh,Pen,10,5
+4,Khaled,Dammam,Laptop,2,1500
+5,Sara,Jeddah,Keyboard,1,80
+6,Noura,Riyadh,Mouse,2,25
+7,Khaled,Dammam,Pen,20,5
+8,Ahmed,Riyadh,Keyboard,2,80
+9,Noura,Riyadh,Laptop,1,1500
+10,Sara,Jeddah,Pen,5,5
